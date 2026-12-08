@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 — Navigation &amp; Layout · PIXELFORGE_Ecommerce_Dashboard_Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#12883E',
+        'success-light': '#F0FDF4',
+        'on-success-light': '#166534',
+        'warning': '#A56A07',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#991B1B',
+        'info': '#0B7EB3',
+        'info-light': '#F0F9FF',
+        'on-info-light': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'h3': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'small': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/tailwind-config.js"></script>
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent 248px Left Sidebar Shell -->
+    <aside class="w-sidebar shrink-0 bg-surface border-r border-border min-h-[1024px] p-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <!-- Brand -->
+        <div class="flex items-center gap-md">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+          </div>
+          <div>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">PIXELFORGE</p>
+            <p class="font-small text-small text-text-secondary" data-design-text-token="small">Commerce Pro</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-xs" aria-label="Main navigation">
+          <p class="font-small text-small text-text-secondary px-md mb-xs" data-design-text-token="small">Overview</p>
+          <a href="../index.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body">Dashboard</span>
+          </a>
+          <a href="../analytics.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="body">Analytics</span>
+          </a>
+
+          <p class="font-small text-small text-text-secondary px-md mt-lg mb-xs" data-design-text-token="small">Operations</p>
+          <a href="../products.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="body">Products</span>
+          </a>
+          <a href="../orders.html" class="flex items-center justify-between gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="body">Orders</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-primary-light text-on-primary-light font-small text-small tabular-nums">
+              <span data-design-text-token="small">12</span>
+            </span>
+          </a>
+          <a href="../customers.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span data-design-text-token="body">Customers</span>
+          </a>
+
+          <p class="font-small text-small text-text-secondary px-md mt-lg mb-xs" data-design-text-token="small">System</p>
+          <a href="../finance.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="body">Finance</span>
+          </a>
+          <a href="../settings.html" class="flex items-center gap-md px-md py-sm rounded bg-primary-light text-on-primary-light font-body text-body-medium">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_quilt</span>
+            <span data-design-text-token="body-medium">Layout Shell</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Store & Admin Footer -->
+      <div class="bg-background border border-border rounded p-md flex items-center gap-md">
+        <div class="w-8 h-8 rounded-full bg-primary-light text-on-primary-light flex items-center justify-center font-small text-small">EM</div>
+        <div class="min-w-0">
+          <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Elvin Mammadov</p>
+          <p class="font-small text-small text-text-secondary" data-design-text-token="small">Flagship Store · Admin</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Shell Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Shared Top Header Bar -->
+      <header class="bg-surface border-b border-border px-2xl py-lg flex items-center justify-between gap-xl">
+        <div>
+          <h1 class="font-h2 text-h2 text-text-primary" data-design-text-token="h2">04 — Navigation &amp; Layout</h1>
+          <p class="font-small text-small text-text-secondary" data-design-text-token="small">Canonical 1440×1024 desktop shell · 248px sidebar · 32px inner padding · 12-col grid</p>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="relative w-64">
+            <span class="material-symbols-outlined text-text-secondary text-[18px] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, SKUs..." aria-label="Search orders and SKUs" class="w-full pl-9 pr-md py-sm rounded bg-background border border-border font-body text-body text-text-primary placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications" class="inline-flex shrink-0 items-center justify-center w-10 h-10 rounded bg-surface hover:bg-primary-light text-text-secondary hover:text-primary border border-border transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex shrink-0 items-center justify-center gap-sm px-lg py-sm rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <span data-design-text-token="body-medium">Export Report</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main 32px-Padded 12-Column Layout Blueprint -->
+      <main class="p-2xl flex flex-col gap-xl">
+
+        <!-- Shell Anatomy Summary Bar -->
+        <section class="bg-surface border border-border rounded-md p-xl grid grid-cols-12 gap-xl items-center">
+          <div class="col-span-4 flex flex-col gap-xs">
+            <span class="font-small text-small text-text-secondary" data-design-text-token="small">Shell Structure</span>
+            <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Fixed Sidebar + Fluid 12-Col Canvas</h2>
+          </div>
+          <div class="col-span-8 grid grid-cols-4 gap-md">
+            <div class="bg-background border border-border rounded p-md">
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Sidebar Width</p>
+              <p class="font-mono text-mono-sm text-text-primary tabular-nums mt-xs" data-design-text-token="mono-sm">248px Fixed</p>
+            </div>
+            <div class="bg-background border border-border rounded p-md">
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Main Area</p>
+              <p class="font-mono text-mono-sm text-text-primary tabular-nums mt-xs" data-design-text-token="mono-sm">1192px Fluid</p>
+            </div>
+            <div class="bg-background border border-border rounded p-md">
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Inner Padding</p>
+              <p class="font-mono text-mono-sm text-text-primary tabular-nums mt-xs" data-design-text-token="mono-sm">32px (p-2xl)</p>
+            </div>
+            <div class="bg-background border border-border rounded p-md">
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Grid &amp; Gutter</p>
+              <p class="font-mono text-mono-sm text-text-primary tabular-nums mt-xs" data-design-text-token="mono-sm">12 Cols · 24px</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12-Column Blueprint Zones -->
+        <section class="grid grid-cols-12 gap-xl">
+
+          <!-- Row 1: 4 × 3-Col KPI Slots -->
+          <div class="col-span-3 bg-primary-light border border-primary rounded-md p-xl flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-on-primary-light" data-design-text-token="mono-sm">col-span-3</span>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">KPI Metric Slot 01</p>
+            <p class="font-small text-small text-on-primary-light" data-design-text-token="small">Glanceable revenue figure</p>
+          </div>
+          <div class="col-span-3 bg-primary-light border border-primary rounded-md p-xl flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-on-primary-light" data-design-text-token="mono-sm">col-span-3</span>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">KPI Metric Slot 02</p>
+            <p class="font-small text-small text-on-primary-light" data-design-text-token="small">Order volume &amp; delta</p>
+          </div>
+          <div class="col-span-3 bg-primary-light border border-primary rounded-md p-xl flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-on-primary-light" data-design-text-token="mono-sm">col-span-3</span>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">KPI Metric Slot 03</p>
+            <p class="font-small text-small text-on-primary-light" data-design-text-token="small">Average order value</p>
+          </div>
+          <div class="col-span-3 bg-primary-light border border-primary rounded-md p-xl flex flex-col gap-xs">
+            <span class="font-mono text-mono-sm text-on-primary-light" data-design-text-token="mono-sm">col-span-3</span>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">KPI Metric Slot 04</p>
+            <p class="font-small text-small text-on-primary-light" data-design-text-token="small">Fulfillment / refund rate</p>
+          </div>
+
+          <!-- Row 2: 8-Col Primary Chart + 4-Col Secondary Breakdown -->
+          <div class="col-span-8 bg-surface border border-border rounded-md p-xl min-h-[260px] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm" data-design-text-token="mono-sm">col-span-8</span>
+                <h3 class="font-h3 text-h3 text-text-primary mt-sm" data-design-text-token="h3">Primary Visualization Zone</h3>
+              </div>
+              <span class="font-small text-small text-text-secondary" data-design-text-token="small">Time-series revenue &amp; trend comparison</span>
+            </div>
+            <div class="h-32 bg-background border border-border rounded flex items-center justify-center">
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">Chart Container · 24px Gutter</span>
+            </div>
+          </div>
+
+          <div class="col-span-4 bg-surface border border-border rounded-md p-xl min-h-[260px] flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm" data-design-text-token="mono-sm">col-span-4</span>
+              <h3 class="font-h3 text-h3 text-text-primary mt-sm" data-design-text-token="h3">Breakdown Zone</h3>
+            </div>
+            <div class="h-32 bg-background border border-border rounded flex items-center justify-center">
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">Channel Split / Alerts</span>
+            </div>
+          </div>
+
+          <!-- Row 3: 12-Col Data Table Zone -->
+          <div class="col-span-12 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-md">
+                <span class="font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm" data-design-text-token="mono-sm">col-span-12</span>
+                <h3 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Full-Width Data Table Zone</h3>
+              </div>
+              <span class="font-small text-small text-text-secondary" data-design-text-token="small">Orders, Products, Customers, and Payout ledgers</span>
+            </div>
+            <div class="h-24 bg-background border border-border rounded flex items-center justify-center">
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">Tabular Rows · 16px Cell Padding · Status Badges</span>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

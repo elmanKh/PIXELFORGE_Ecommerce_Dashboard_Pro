@@ -1,0 +1,314 @@
+{
+  "storefront_paused": false,
+  "settings": {
+    "store_name": "PIXELFORGE Flagship Store",
+    "support_email": "support@pixelforge.az",
+    "currency": "USD ($) — US Dollar",
+    "timezone": "Asia/Baku (UTC+04:00)"
+  },
+  "orders": [
+    {
+      "id": "#PF-94828",
+      "customer": "Fidan Huseynova",
+      "channel": "Web Store",
+      "total": "$195.00",
+      "payment": "Visa ** 8840",
+      "status": "Pending",
+      "date": "Dec 06, 12:45"
+    },
+    {
+      "id": "#PF-94827",
+      "customer": "Fidan Huseynova",
+      "channel": "Web Store",
+      "total": "$195.00",
+      "payment": "Visa •• 8840",
+      "status": "Pending",
+      "date": "Dec 06, 12:11"
+    },
+    {
+      "id": "#PF-94821",
+      "customer": "Aysel Huseynova",
+      "channel": "Web Store",
+      "total": "$248.00",
+      "payment": "Visa •• 4821",
+      "status": "Completed",
+      "date": "Dec 04, 22:41"
+    },
+    {
+      "id": "#PF-94820",
+      "customer": "Murad Aliyev",
+      "channel": "Mobile App",
+      "total": "$89.50",
+      "payment": "Apple Pay",
+      "status": "In Transit",
+      "date": "Dec 04, 21:18"
+    },
+    {
+      "id": "#PF-94819",
+      "customer": "Nigar Karimova",
+      "channel": "Web Store",
+      "total": "$412.00",
+      "payment": "Mastercard •• 1094",
+      "status": "Pending",
+      "date": "Dec 04, 19:52"
+    },
+    {
+      "id": "#PF-94818",
+      "customer": "Rashad Guliyev",
+      "channel": "Marketplace",
+      "total": "$134.00",
+      "payment": "Visa •• 7732",
+      "status": "Refunded",
+      "date": "Dec 04, 18:05"
+    },
+    {
+      "id": "#PF-94817",
+      "customer": "Kamran Hasanov",
+      "channel": "Web Store",
+      "total": "$189.00",
+      "payment": "Visa •• 3319",
+      "status": "Completed",
+      "date": "Dec 04, 16:40"
+    }
+  ],
+  "payouts": [
+    {
+      "ref": "PAY-2026-123",
+      "type": "Instant Bank Transfer",
+      "gross": "$12,500.00",
+      "fee": "-$62.50",
+      "net": "$12,437.50",
+      "status": "Settled",
+      "date": "Dec 06, 2026"
+    },
+    {
+      "ref": "PAY-2026-122",
+      "type": "Instant Bank Transfer",
+      "gross": "$12,500.00",
+      "fee": "-$62.50",
+      "net": "$12,437.50",
+      "status": "Settled",
+      "date": "Dec 06, 2026"
+    },
+    {
+      "ref": "PAY-2026-118",
+      "type": "Weekly Bank Payout",
+      "gross": "$29,400.00",
+      "fee": "$0.00",
+      "net": "$29,400.00",
+      "status": "Settled",
+      "date": "Dec 01, 2026"
+    },
+    {
+      "ref": "STL-94821",
+      "type": "Daily Card Batch",
+      "gross": "$4,820.00",
+      "fee": "-$135.92",
+      "net": "$4,684.08",
+      "status": "Pending",
+      "date": "Dec 04, 2026"
+    },
+    {
+      "ref": "RFD-94818",
+      "type": "Customer Refund",
+      "gross": "-$134.00",
+      "fee": "$0.00",
+      "net": "-$134.00",
+      "status": "Debited",
+      "date": "Dec 04, 2026"
+    }
+  ],
+  "notifications": [
+    "New high-value order #PF-94819 ($412.00) awaiting dispatch",
+    "Weekly payout PAY-2026-118 settled to PASHA Bank OJSC",
+    "3 SKUs dropped below 15 units threshold"
+  ],
+  "products": [
+    {
+      "name": "Wireless Mechanical Keyboard",
+      "sku": "SKU-PRD-827",
+      "category": "Desk Gear",
+      "price": "$119.00",
+      "stock": "30 units",
+      "sales": "0 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Wireless Mechanical Keyboard",
+      "sku": "SKU-PRD-674",
+      "category": "Desk Gear",
+      "price": "$119.00",
+      "stock": "30 units",
+      "sales": "0 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Wireless Mechanical Keyboard",
+      "sku": "SKU-PRD-725",
+      "category": "Desk Gear",
+      "price": "$119.00",
+      "stock": "30 units",
+      "sales": "0 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Wireless Mechanical Keyboard",
+      "sku": "SKU-PRD-875",
+      "category": "Desk Gear",
+      "price": "$119.00",
+      "stock": "30 units",
+      "sales": "0 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Wireless Mechanical Keyboard",
+      "sku": "SKU-PRD-725",
+      "category": "Desk Gear",
+      "price": "$119.00",
+      "stock": "30 units",
+      "sales": "0 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Wireless Mechanical Keyboard",
+      "sku": "SKU-PRD-858",
+      "category": "Desk Gear",
+      "price": "$119.00",
+      "stock": "30 units",
+      "sales": "0 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Studio ANC Wireless Headphones",
+      "sku": "SKU-AUD-104",
+      "category": "Audio",
+      "price": "$189.00",
+      "stock": "84 units",
+      "sales": "312 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Aluminum Dual-Monitor Riser",
+      "sku": "SKU-DSK-209",
+      "category": "Desk Gear",
+      "price": "$124.00",
+      "stock": "9 units",
+      "sales": "198 sold",
+      "status": "Low Stock"
+    },
+    {
+      "name": "11-in-1 Thunderbolt 4 Dock",
+      "sku": "SKU-HUB-318",
+      "category": "Accessories",
+      "price": "$149.00",
+      "stock": "52 units",
+      "sales": "164 sold",
+      "status": "In Stock"
+    },
+    {
+      "name": "Mechanical Keycap Set - Slate",
+      "sku": "SKU-DSK-412",
+      "category": "Desk Gear",
+      "price": "$59.00",
+      "stock": "0 units",
+      "sales": "141 sold",
+      "status": "Out of Stock"
+    }
+  ],
+  "customers": [
+    {
+      "initials": "AM",
+      "name": "Ayan Mammadova",
+      "email": "ayan.m@pixelforge.az",
+      "segment": "VIP",
+      "orders": "1 order",
+      "spend": "$145.00",
+      "last_order": "Dec 06, 2026",
+      "status": "Active"
+    },
+    {
+      "initials": "AM",
+      "name": "Ayan Mammadova",
+      "email": "ayan.m@pixelforge.az",
+      "segment": "VIP",
+      "orders": "1 order",
+      "spend": "$145.00",
+      "last_order": "Dec 06, 2026",
+      "status": "Active"
+    },
+    {
+      "initials": "AM",
+      "name": "Ayan Mammadova",
+      "email": "ayan.m@pixelforge.az",
+      "segment": "VIP",
+      "orders": "1 order",
+      "spend": "$145.00",
+      "last_order": "Dec 06, 2026",
+      "status": "Active"
+    },
+    {
+      "initials": "AM",
+      "name": "Ayan Mammadova",
+      "email": "ayan.m@pixelforge.az",
+      "segment": "VIP",
+      "orders": "1 order",
+      "spend": "$145.00",
+      "last_order": "Dec 06, 2026",
+      "status": "Active"
+    },
+    {
+      "initials": "AH",
+      "name": "Aysel Huseynova",
+      "email": "aysel.h@baku-mail.az",
+      "segment": "VIP",
+      "orders": "14 orders",
+      "spend": "$2,480.00",
+      "last_order": "Dec 04, 2026",
+      "status": "Active"
+    },
+    {
+      "initials": "MA",
+      "name": "Murad Aliyev",
+      "email": "murad.aliyev@techhub.az",
+      "segment": "Repeat",
+      "orders": "6 orders",
+      "spend": "$894.50",
+      "last_order": "Dec 04, 2026",
+      "status": "Active"
+    },
+    {
+      "initials": "NK",
+      "name": "Nigar Karimova",
+      "email": "nigar.k@studio.az",
+      "segment": "VIP",
+      "orders": "11 orders",
+      "spend": "$1,920.00",
+      "last_order": "Dec 04, 2026",
+      "status": "Active"
+    },
+    {
+      "initials": "RG",
+      "name": "Rashad Guliyev",
+      "email": "r.guliyev@mail.az",
+      "segment": "At Risk",
+      "orders": "2 orders",
+      "spend": "$268.00",
+      "last_order": "Oct 12, 2026",
+      "status": "Inactive"
+    }
+  ],
+  "users": [
+    {
+      "name": "PIXELFORGE Admin",
+      "username": "admin@pixelforge.az",
+      "password_hash": "scrypt:32768:8:1$Pmb8ABPkteSC8NcQ$f4b8844625a7689a75099d0651837e7937795347714cb9c2a295f6a7e2d12b9d3cf99ec1841e96cc3e0bb0d6ea6af07ab21eb604b350568e3d989c1af9ecdde4",
+      "role": "admin"
+    },
+    {
+      "name": "Elman Xidirov",
+      "username": "applen2009@gmail.com",
+      "password_hash": "scrypt:32768:8:1$hHRCN0JHBww3GbdO$009619ecd1c846e90aa7c29bb3f842846f27cdc446a9e7f5365c34f95f0153398b1ae3068a29cd1bbe6c8c1efa76cf19cca1c20a0b5a0a6ea8d4f320396dabf2",
+      "role": "admin"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 — Foundations · PIXELFORGE_Ecommerce_Dashboard_Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#12883E',
+        'success-light': '#F0FDF4',
+        'on-success-light': '#166534',
+        'warning': '#A56A07',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#991B1B',
+        'info': '#0B7EB3',
+        'info-light': '#F0F9FF',
+        'on-info-light': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'h3': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'small': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/tailwind-config.js"></script>
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent 248px Sidebar -->
+    <aside class="w-sidebar shrink-0 bg-surface border-r border-border min-h-[1024px] p-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <!-- Brand -->
+        <div class="flex items-center gap-md">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+          </div>
+          <div>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">PIXELFORGE</p>
+            <p class="font-small text-small text-text-secondary" data-design-text-token="small">Dashboard Pro</p>
+          </div>
+        </div>
+
+        <!-- Foundation Navigation -->
+        <nav class="flex flex-col gap-xs" aria-label="Foundations sections">
+          <p class="font-small text-small text-text-secondary px-md mb-xs" data-design-text-token="small">System Pages</p>
+          <a href="#typography" class="flex items-center gap-md px-md py-sm rounded bg-primary-light text-on-primary-light font-body text-body-medium">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">match_case</span>
+            <span data-design-text-token="body-medium">01 — Foundations</span>
+          </a>
+          <a href="#typography" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">text_fields</span>
+            <span data-design-text-token="body">Typography (Inter)</span>
+          </a>
+          <a href="#colors" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+            <span data-design-text-token="body">Color Palette</span>
+          </a>
+          <a href="#spacing" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="body">Spacing &amp; 12-Col Grid</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Frame Specs Footer -->
+      <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+        <span class="font-small text-small text-text-secondary" data-design-text-token="small">Desktop Frame</span>
+        <span class="font-mono text-mono-sm text-text-primary tabular-nums" data-design-text-token="mono-sm">1440 × 1024 px</span>
+        <span class="font-small text-small text-text-secondary tabular-nums" data-design-text-token="small">Sidebar: 248px · Pad: 32px</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area (32px inner padding, 12-column grid) -->
+    <main class="flex-1 p-2xl flex flex-col gap-xl">
+
+      <!-- Page Header -->
+      <header class="flex items-center justify-between">
+        <div>
+          <h1 class="font-h1 text-h1 text-text-primary" data-design-text-token="h1">01 — Foundations</h1>
+          <p class="font-body text-body text-text-secondary" data-design-text-token="body">
+            Core Inter typography styles, semantic color tokens, and 4px / 12-column spatial system.
+          </p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="px-md py-xs rounded-full bg-primary-light text-on-primary-light font-small text-small" data-design-text-token="small">6 Text Styles</span>
+          <span class="px-md py-xs rounded-full bg-surface border border-border text-text-primary font-small text-small" data-design-text-token="small">12 Color Tokens</span>
+        </div>
+      </header>
+
+      <!-- 12-Column Grid Container -->
+      <div class="grid grid-cols-12 gap-xl">
+
+        <!-- Typography Scale (12 Columns) -->
+        <section id="typography" class="col-span-12 bg-surface border border-border rounded-md p-xl flex flex-col gap-lg">
+          <div class="flex items-center justify-between border-b border-border pb-md">
+            <div>
+              <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Typography &amp; Text Styles — Inter</h2>
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Reusable type tokens for headings, metrics, body copy, and metadata</p>
+            </div>
+            <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">font-family: Inter</span>
+          </div>
+
+          <div class="grid grid-cols-12 gap-md items-center py-xs border-b border-border">
+            <span class="col-span-2 font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm justify-self-start" data-design-text-token="mono-sm">Display</span>
+            <span class="col-span-2 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">32 / 40 · 700</span>
+            <p class="col-span-8 font-display text-display text-text-primary" data-design-text-token="display">Gross Merchandise Volume $128,490</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-md items-center py-xs border-b border-border">
+            <span class="col-span-2 font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm justify-self-start" data-design-text-token="mono-sm">H1</span>
+            <span class="col-span-2 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">28 / 36 · 700</span>
+            <p class="col-span-8 font-h1 text-h1 text-text-primary" data-design-text-token="h1">Storefront Performance Overview</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-md items-center py-xs border-b border-border">
+            <span class="col-span-2 font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm justify-self-start" data-design-text-token="mono-sm">H2</span>
+            <span class="col-span-2 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">24 / 32 · 600</span>
+            <p class="col-span-8 font-h2 text-h2 text-text-primary" data-design-text-token="h2">Order Fulfillment &amp; Inventory</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-md items-center py-xs border-b border-border">
+            <span class="col-span-2 font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm justify-self-start" data-design-text-token="mono-sm">H3</span>
+            <span class="col-span-2 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">20 / 28 · 600</span>
+            <p class="col-span-8 font-h3 text-h3 text-text-primary" data-design-text-token="h3">Top Selling Product Categories</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-md items-center py-xs border-b border-border">
+            <span class="col-span-2 font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm justify-self-start" data-design-text-token="mono-sm">Body</span>
+            <span class="col-span-2 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">14 / 22 · 400</span>
+            <p class="col-span-8 font-body text-body text-text-primary" data-design-text-token="body">Standard operational copy for order tables, filter bars, and merchant settings.</p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-md items-center py-xs">
+            <span class="col-span-2 font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm justify-self-start" data-design-text-token="mono-sm">Small</span>
+            <span class="col-span-2 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">12 / 18 · 500</span>
+            <p class="col-span-8 font-small text-small text-text-secondary" data-design-text-token="small">Updated 4 minutes ago · SKU-88412 · Tax included</p>
+          </div>
+        </section>
+
+        <!-- Color Palette: Primary (4 Columns) -->
+        <section id="colors" class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Primary Colors</h2>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between p-sm rounded border border-border">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded bg-primary inline-block"></span>
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Primary</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Main CTA &amp; Active</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">#2563EB</span>
+            </div>
+
+            <div class="flex items-center justify-between p-sm rounded border border-border">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded bg-primary-hover inline-block"></span>
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Primary Hover</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Interactive Hover</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">#1D4ED8</span>
+            </div>
+
+            <div class="flex items-center justify-between p-sm rounded border border-border">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded bg-primary-light border border-border inline-block"></span>
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Primary Light</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Selected Row &amp; Tint</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">#EFF6FF</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Color Palette: Neutrals (4 Columns) -->
+        <section class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Neutral Colors</h2>
+          <div class="grid grid-cols-1 gap-sm">
+            <div class="flex items-center justify-between px-sm py-xs rounded border border-border">
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded-sm bg-background border border-border inline-block"></span>
+                <span class="font-body text-body text-text-primary" data-design-text-token="body">Background</span>
+              </div>
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">#F8FAFC</span>
+            </div>
+
+            <div class="flex items-center justify-between px-sm py-xs rounded border border-border">
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded-sm bg-surface border border-border inline-block"></span>
+                <span class="font-body text-body text-text-primary" data-design-text-token="body">Surface</span>
+              </div>
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">#FFFFFF</span>
+            </div>
+
+            <div class="flex items-center justify-between px-sm py-xs rounded border border-border">
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded-sm bg-text-primary inline-block"></span>
+                <span class="font-body text-body text-text-primary" data-design-text-token="body">Text Primary</span>
+              </div>
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">#0F172A</span>
+            </div>
+
+            <div class="flex items-center justify-between px-sm py-xs rounded border border-border">
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded-sm bg-text-secondary inline-block"></span>
+                <span class="font-body text-body text-text-primary" data-design-text-token="body">Text Secondary</span>
+              </div>
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">#64748B</span>
+            </div>
+
+            <div class="flex items-center justify-between px-sm py-xs rounded border border-border">
+              <div class="flex items-center gap-sm">
+                <span class="w-6 h-6 rounded-sm bg-border inline-block"></span>
+                <span class="font-body text-body text-text-primary" data-design-text-token="body">Border</span>
+              </div>
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">#E2E8F0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Color Palette: Semantic (4 Columns) -->
+        <section class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Semantic Colors</h2>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between p-sm rounded border border-border">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded bg-success inline-block"></span>
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Success</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">AA Contrast Tuned</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">#12883E</span>
+            </div>
+
+            <div class="flex items-center justify-between p-sm rounded border border-border">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded bg-warning inline-block"></span>
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Warning</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">AA Contrast Tuned</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">#A56A07</span>
+            </div>
+
+            <div class="flex items-center justify-between p-sm rounded border border-border">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded bg-danger inline-block"></span>
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Danger</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Refund &amp; Error</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">#DC2626</span>
+            </div>
+
+            <div class="flex items-center justify-between p-sm rounded border border-border">
+              <div class="flex items-center gap-md">
+                <span class="w-8 h-8 rounded bg-info inline-block"></span>
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Info</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">AA Contrast Tuned</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">#0B7EB3</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spacing & 12-Column Grid (12 Columns) -->
+        <section id="spacing" class="col-span-12 bg-surface border border-border rounded-md p-xl grid grid-cols-12 gap-xl">
+          <!-- 4px Spacing Scale -->
+          <div class="col-span-5 flex flex-col gap-md">
+            <div>
+              <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Spacing Scale (4px Base)</h2>
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Every padding, gap, and margin snaps to multiples of 4px.</p>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center gap-md">
+                <span class="w-12 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">4px</span>
+                <span class="h-3 w-base bg-primary rounded-sm inline-block"></span>
+                <span class="font-small text-small text-text-secondary" data-design-text-token="small">xs · Micro gap</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-12 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">8px</span>
+                <span class="h-3 w-sm bg-primary rounded-sm inline-block"></span>
+                <span class="font-small text-small text-text-secondary" data-design-text-token="small">sm · Tight inline</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-12 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">16px</span>
+                <span class="h-3 w-lg bg-primary rounded-sm inline-block"></span>
+                <span class="font-small text-small text-text-secondary" data-design-text-token="small">lg · Component pad</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-12 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">24px</span>
+                <span class="h-3 w-xl bg-primary rounded-sm inline-block"></span>
+                <span class="font-small text-small text-text-secondary" data-design-text-token="small">xl · Grid gutter</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-12 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">32px</span>
+                <span class="h-3 w-2xl bg-primary rounded-sm inline-block"></span>
+                <span class="font-small text-small text-text-secondary" data-design-text-token="small">2xl · Inner page pad</span>
+              </div>
+              <div class="flex items-center gap-md">
+                <span class="w-12 font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">48px</span>
+                <span class="h-3 w-3xl bg-primary rounded-sm inline-block"></span>
+                <span class="font-small text-small text-text-secondary" data-design-text-token="small">3xl · Section rhythm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12-Column Grid Diagram -->
+          <div class="col-span-7 flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">12-Column Layout Grid</h2>
+                <p class="font-small text-small text-text-secondary" data-design-text-token="small">248px Sidebar + 32px Padding + 24px Gutters</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">12 Cols · 1440px</span>
+            </div>
+
+            <div class="bg-background border border-border rounded p-md flex gap-md items-stretch flex-1">
+              <div class="w-20 bg-surface border border-border rounded-sm flex items-center justify-center">
+                <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">248px</span>
+              </div>
+              <div class="flex-1 grid grid-cols-12 gap-xs">
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">1</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">2</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">3</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">4</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">5</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">6</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">7</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">8</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">9</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">10</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">11</div>
+                <div class="bg-primary-light border border-border rounded-sm flex items-center justify-center font-mono text-mono-sm text-on-primary-light">12</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

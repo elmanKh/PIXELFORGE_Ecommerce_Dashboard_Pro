@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11 — Settings · PIXELFORGE_Ecommerce_Dashboard_Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#12883E',
+        'success-light': '#F0FDF4',
+        'on-success-light': '#166534',
+        'warning': '#A56A07',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#991B1B',
+        'info': '#0B7EB3',
+        'info-light': '#F0F9FF',
+        'on-info-light': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'h3': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'small': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent 248px Left Sidebar Shell -->
+    <aside class="w-sidebar shrink-0 bg-surface border-r border-border min-h-[1024px] p-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <!-- Brand -->
+        <div class="flex items-center gap-md">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+          </div>
+          <div>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">PIXELFORGE</p>
+            <p class="font-small text-small text-text-secondary" data-design-text-token="small">Commerce Pro</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-xs" aria-label="Main navigation">
+          <p class="font-small text-small text-text-secondary px-md mb-xs" data-design-text-token="small">Overview</p>
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body">Dashboard</span>
+          </a>
+          <a href="analytics.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="body">Analytics</span>
+          </a>
+
+          <p class="font-small text-small text-text-secondary px-md mt-lg mb-xs" data-design-text-token="small">Operations</p>
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="body">Products</span>
+          </a>
+          <a href="orders.html" class="flex items-center justify-between gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="body">Orders</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-primary-light text-on-primary-light font-small text-small tabular-nums">
+              <span data-design-text-token="small">12</span>
+            </span>
+          </a>
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span data-design-text-token="body">Customers</span>
+          </a>
+
+          <p class="font-small text-small text-text-secondary px-md mt-lg mb-xs" data-design-text-token="small">System</p>
+          <a href="finance.html" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="body">Finance</span>
+          </a>
+          <a href="settings.html" class="flex items-center gap-md px-md py-sm rounded bg-primary-light text-on-primary-light font-body text-body-medium">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-medium">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Store & Admin Footer -->
+      <div class="bg-background border border-border rounded p-md flex items-center gap-md">
+        <div class="w-8 h-8 rounded-full bg-primary-light text-on-primary-light flex items-center justify-center font-small text-small">EM</div>
+        <div class="min-w-0">
+          <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Elvin Mammadov</p>
+          <p class="font-small text-small text-text-secondary" data-design-text-token="small">Flagship Store · Admin</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Shell Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Shared Top Header Bar -->
+      <header class="bg-surface border-b border-border px-2xl py-lg flex items-center justify-between gap-xl">
+        <div>
+          <h1 class="font-h2 text-h2 text-text-primary" data-design-text-token="h2">Settings</h1>
+          <p class="font-small text-small text-text-secondary" data-design-text-token="small">Storefront configuration, team permissions, and alert preferences</p>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="relative w-64">
+            <span class="material-symbols-outlined text-text-secondary text-[18px] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, SKUs..." aria-label="Search orders and SKUs" class="w-full pl-9 pr-md py-sm rounded bg-background border border-border font-body text-body text-text-primary placeholder:text-text-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications" class="inline-flex shrink-0 items-center justify-center w-10 h-10 rounded bg-surface hover:bg-primary-light text-text-secondary hover:text-primary border border-border transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex shrink-0 items-center justify-center gap-sm px-lg py-sm rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <span data-design-text-token="body-medium">Export Report</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main 32px-Padded 12-Column Settings Content -->
+      <main class="p-2xl grid grid-cols-12 gap-xl">
+
+        <!-- Store Identity Banner (12 Columns) -->
+        <section class="col-span-12 bg-surface border border-border rounded-md p-xl flex items-center justify-between gap-lg">
+          <div class="flex items-center gap-lg">
+            <div class="w-12 h-12 rounded-md bg-primary-light text-on-primary-light flex items-center justify-center font-h3 text-h3">PF</div>
+            <div>
+              <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">PIXELFORGE Flagship Store</h2>
+              <p class="font-body text-body text-text-secondary" data-design-text-token="body">store.pixelforge.az · Owner: Elvin Mammadov</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-primary-light text-on-primary-light font-small text-small" data-design-text-token="small">Enterprise Pro Plan</span>
+        </section>
+
+        <!-- Left Column: Store Details + Notifications (8 Columns) -->
+        <div class="col-span-8 flex flex-col gap-xl">
+
+          <!-- Store Details Form -->
+          <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-lg">
+            <div>
+              <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Store General Details</h2>
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Public merchant name, support contact, and regional defaults</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label for="store-name" class="font-small text-small text-text-primary" data-design-text-token="small">Store Name</label>
+                <input id="store-name" type="text" value="PIXELFORGE Flagship Store" class="px-md py-sm rounded bg-background border border-border font-body text-body text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="support-email" class="font-small text-small text-text-primary" data-design-text-token="small">Support Email</label>
+                <input id="support-email" type="email" value="support@pixelforge.az" class="px-md py-sm rounded bg-background border border-border font-body text-body text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="currency" class="font-small text-small text-text-primary" data-design-text-token="small">Default Currency</label>
+                <select id="currency" class="px-md py-sm rounded bg-background border border-border font-body text-body text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+                  <option>USD ($) — US Dollar</option>
+                  <option>AZN (₼) — Azerbaijani Manat</option>
+                  <option>EUR (€) — Euro</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <label for="timezone" class="font-small text-small text-text-primary" data-design-text-token="small">Timezone</label>
+                <select id="timezone" class="px-md py-sm rounded bg-background border border-border font-body text-body text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+                  <option>Asia/Baku (UTC+04:00)</option>
+                  <option>Europe/London (UTC+00:00)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-border flex justify-end">
+              <button type="button" class="px-lg py-sm rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium transition-colors duration-state-change">
+                <span data-design-text-token="body-medium">Save Store Settings</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Notification Toggles -->
+          <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+            <div>
+              <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Operational Alerts</h2>
+              <p class="font-small text-small text-text-secondary" data-design-text-token="small">Automated email and Slack notifications for store events</p>
+            </div>
+
+            <div class="divide-y divide-border">
+              <div class="py-md flex items-center justify-between">
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">High-Value Order Alerts</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Notify operations lead when an order exceeds $500</p>
+                </div>
+                <input type="checkbox" checked aria-label="High-Value Order Alerts" class="w-5 h-5 rounded border-border text-primary focus:ring-primary">
+              </div>
+
+              <div class="py-md flex items-center justify-between">
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Low Stock Threshold Warnings</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Alert inventory team when SKU drops below 15 units</p>
+                </div>
+                <input type="checkbox" checked aria-label="Low Stock Threshold Warnings" class="w-5 h-5 rounded border-border text-primary focus:ring-primary">
+              </div>
+
+              <div class="py-md flex items-center justify-between">
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Weekly Financial Digest</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Send Friday payout summary to finance@pixelforge.az</p>
+                </div>
+                <input type="checkbox" checked aria-label="Weekly Financial Digest" class="w-5 h-5 rounded border-border text-primary focus:ring-primary">
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Team Access + Danger Zone (4 Columns) -->
+        <div class="col-span-4 flex flex-col gap-xl">
+
+          <!-- Team Members -->
+          <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Team Access</h2>
+              <span class="font-small text-small text-text-secondary" data-design-text-token="small">3 seats</span>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between p-sm rounded bg-background border border-border">
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Elvin Mammadov</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Owner · Full Access</p>
+                </div>
+                <span class="font-small text-small text-on-primary-light bg-primary-light px-sm py-xs rounded-full" data-design-text-token="small">Admin</span>
+              </div>
+
+              <div class="flex items-center justify-between p-sm rounded bg-background border border-border">
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Aysel Huseynova</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Finance &amp; Payouts</p>
+                </div>
+                <span class="font-small text-small text-text-secondary bg-surface border border-border px-sm py-xs rounded-full" data-design-text-token="small">Finance</span>
+              </div>
+
+              <div class="flex items-center justify-between p-sm rounded bg-background border border-border">
+                <div>
+                  <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">Murad Aliyev</p>
+                  <p class="font-small text-small text-text-secondary" data-design-text-token="small">Orders &amp; Inventory</p>
+                </div>
+                <span class="font-small text-small text-text-secondary bg-surface border border-border px-sm py-xs rounded-full" data-design-text-token="small">Ops</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Isolated Danger Zone -->
+          <section class="bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+            <div>
+              <h2 class="font-h3 text-h3 text-danger" data-design-text-token="h3">Danger Zone</h2>
+              <p class="font-small text-small text-text-secondary mt-xs" data-design-text-token="small">Pausing checkout immediately disables live customer payments.</p>
+            </div>
+
+            <div class="bg-danger-light border border-border rounded p-md flex flex-col gap-md">
+              <p class="font-small text-small text-on-danger-light" data-design-text-token="small">Storefront is currently live and accepting orders.</p>
+              <button type="button" class="w-full px-lg py-sm rounded bg-danger text-on-danger font-body text-body-medium transition-colors duration-state-change">
+                <span data-design-text-token="body-medium">Pause Storefront Checkout</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

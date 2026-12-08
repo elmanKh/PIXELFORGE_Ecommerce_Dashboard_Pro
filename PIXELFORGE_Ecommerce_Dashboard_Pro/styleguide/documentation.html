@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 — Documentation · PIXELFORGE_Ecommerce_Dashboard_Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#12883E',
+        'success-light': '#F0FDF4',
+        'on-success-light': '#166534',
+        'warning': '#A56A07',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#991B1B',
+        'info': '#0B7EB3',
+        'info-light': '#F0F9FF',
+        'on-info-light': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'h3': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'small': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/tailwind-config.js"></script>
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent 248px Sidebar -->
+    <aside class="w-sidebar shrink-0 bg-surface border-r border-border min-h-[1024px] p-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex items-center gap-md">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+          </div>
+          <div>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">PIXELFORGE</p>
+            <p class="font-small text-small text-text-secondary" data-design-text-token="small">Documentation</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-xs" aria-label="Documentation pages">
+          <p class="font-small text-small text-text-secondary px-md mb-xs" data-design-text-token="small">Handoff</p>
+          <a href="#mobile" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smartphone</span>
+            <span data-design-text-token="body">12 — Mobile Screens</span>
+          </a>
+          <a href="#prototypes" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="body">13 — Prototypes</span>
+          </a>
+          <a href="#documentation" class="flex items-center gap-md px-md py-sm rounded bg-primary-light text-on-primary-light font-body text-body-medium">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="body-medium">14 — Documentation</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+        <span class="font-small text-small text-text-secondary" data-design-text-token="small">Release Status</span>
+        <span class="font-mono text-mono-sm text-on-success-light" data-design-text-token="mono-sm">v1.0 · Complete (15/15)</span>
+      </div>
+    </aside>
+
+    <!-- Main 32px-Padded Content -->
+    <main class="flex-1 p-2xl grid grid-cols-12 gap-xl">
+
+      <header class="col-span-12 flex items-center justify-between">
+        <div>
+          <h1 class="font-h1 text-h1 text-text-primary" data-design-text-token="h1">14 — Documentation</h1>
+          <p class="font-body text-body text-text-secondary" data-design-text-token="body">
+            Engineering handoff guidelines, accessibility standards, and Figma export checklist for PIXELFORGE_Ecommerce_Dashboard_Pro.
+          </p>
+        </div>
+        <span class="px-md py-xs rounded-full bg-success-light text-on-success-light font-small text-small" data-design-text-token="small">All 15 Pages Complete</span>
+      </header>
+
+      <!-- Rule Card 1: Typography & Numbers -->
+      <section class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">match_case</span>
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Typography</h2>
+        </div>
+        <p class="font-body text-body text-text-secondary text-pretty" data-design-text-token="body">
+          All UI copy uses Inter across 6 core text styles (Display 32/40 through Small 12/18). Currency values, percentages, and table columns must apply tabular-nums for vertical alignment.
+        </p>
+        <div class="bg-background border border-border rounded p-md font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">
+          font-variant-numeric: tabular-nums
+        </div>
+      </section>
+
+      <!-- Rule Card 2: Accessibility & Contrast -->
+      <section class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">contrast</span>
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">WCAG AA Contrast</h2>
+        </div>
+        <p class="font-body text-body text-text-secondary text-pretty" data-design-text-token="body">
+          Foreground text clears 4.5:1 against white (#FFFFFF) and canvas (#F8FAFC) surfaces. Semantic status hues use tuned ink shades (#12883E, #A56A07, #0B7EB3) paired with light pill backgrounds.
+        </p>
+        <div class="bg-background border border-border rounded p-md font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">
+          Primary #2563EB · Contrast 5.17:1
+        </div>
+      </section>
+
+      <!-- Rule Card 3: Responsive Grid -->
+      <section class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">devices</span>
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Responsive Grid</h2>
+        </div>
+        <p class="font-body text-body text-text-secondary text-pretty" data-design-text-token="body">
+          Desktop frames (1440×1024) pair a fixed 248px sidebar with 32px inner padding and a 12-column grid. Mobile frames (390×884) use 16px padding, 2-column KPIs, and a bottom tab bar.
+        </p>
+        <div class="bg-background border border-border rounded p-md font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">
+          Base Step: 4px · Gutter: 24px
+        </div>
+      </section>
+
+      <!-- Complete 15-Page Handoff Checklist -->
+      <section class="col-span-12 bg-surface border border-border rounded-md p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between border-b border-border pb-md">
+          <div>
+            <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Handoff &amp; Export Checklist</h2>
+            <p class="font-small text-small text-text-secondary" data-design-text-token="small">Every page in PIXELFORGE_Ecommerce_Dashboard_Pro is verified and ready for Figma or ZIP export</p>
+          </div>
+          <span class="font-mono text-mono-sm text-on-primary-light bg-primary-light px-sm py-xs rounded-sm" data-design-text-token="mono-sm">Export → Figma (Cmd/Ctrl+Shift+E)</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-md">
+          <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+            <span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">00–03 · System &amp; Tokens</span>
+            <span class="font-small text-small text-on-success-light bg-success-light px-sm py-xs rounded-full" data-design-text-token="small">Verified</span>
+          </div>
+          <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+            <span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">04–11 · Desktop App Screens</span>
+            <span class="font-small text-small text-on-success-light bg-success-light px-sm py-xs rounded-full" data-design-text-token="small">Verified</span>
+          </div>
+          <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+            <span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">12–14 · Mobile, Flows &amp; Docs</span>
+            <span class="font-small text-small text-on-success-light bg-success-light px-sm py-xs rounded-full" data-design-text-token="small">Verified</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

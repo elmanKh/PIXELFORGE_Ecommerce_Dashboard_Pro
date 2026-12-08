@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 — Components · PIXELFORGE_Ecommerce_Dashboard_Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#12883E',
+        'success-light': '#F0FDF4',
+        'on-success-light': '#166534',
+        'warning': '#A56A07',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#991B1B',
+        'info': '#0B7EB3',
+        'info-light': '#F0F9FF',
+        'on-info-light': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'h3': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'small': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/tailwind-config.js"></script>
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent 248px Sidebar -->
+    <aside class="w-sidebar shrink-0 bg-surface border-r border-border min-h-[1024px] p-xl flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex items-center gap-md">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+          </div>
+          <div>
+            <p class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">PIXELFORGE</p>
+            <p class="font-small text-small text-text-secondary" data-design-text-token="small">Design System</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-xs" aria-label="System pages">
+          <p class="font-small text-small text-text-secondary px-md mb-xs" data-design-text-token="small">Architecture</p>
+          <a href="#foundations" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">match_case</span>
+            <span data-design-text-token="body">01 — Foundations</span>
+          </a>
+          <a href="#tokens" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">token</span>
+            <span data-design-text-token="body">02 — Design Tokens</span>
+          </a>
+          <a href="#components" class="flex items-center gap-md px-md py-sm rounded bg-primary-light text-on-primary-light font-body text-body-medium">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">widgets</span>
+            <span data-design-text-token="body-medium">03 — Components</span>
+          </a>
+          <a href="#layout" class="flex items-center gap-md px-md py-sm rounded text-text-secondary hover:bg-background hover:text-text-primary font-body text-body">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_quilt</span>
+            <span data-design-text-token="body">04 — Layout</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-background border border-border rounded p-md flex flex-col gap-xs">
+        <span class="font-small text-small text-text-secondary" data-design-text-token="small">Component Kit</span>
+        <span class="font-mono text-mono-sm text-text-primary" data-design-text-token="mono-sm">4 Core Primitives</span>
+      </div>
+    </aside>
+
+    <!-- Main 32px-Padded Content -->
+    <main class="flex-1 p-2xl grid grid-cols-12 gap-xl">
+
+      <header class="col-span-12 flex items-center justify-between">
+        <div>
+          <h1 class="font-h1 text-h1 text-text-primary" data-design-text-token="h1">03 — Components</h1>
+          <p class="font-body text-body text-text-secondary" data-design-text-token="body">
+            Canonical UI primitives and interactive states shared across all desktop and mobile screens.
+          </p>
+        </div>
+        <span class="px-md py-xs rounded-full bg-success-light text-on-success-light font-small text-small" data-design-text-token="small">WCAG AA Verified</span>
+      </header>
+
+      <!-- Buttons Specimen (6 Columns) -->
+      <section class="col-span-6 bg-surface border border-border rounded-md p-xl flex flex-col gap-lg">
+        <div>
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Buttons &amp; Actions</h2>
+          <p class="font-small text-small text-text-secondary" data-design-text-token="small">Primary, Secondary, With Icon, Icon-only, and Disabled states</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex shrink-0 items-center justify-center gap-sm px-lg py-sm rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium transition-colors duration-state-change">
+            <span data-design-text-token="body-medium">Export Report</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex shrink-0 items-center justify-center gap-sm px-lg py-sm rounded bg-surface hover:bg-primary-light text-text-primary border border-border font-body text-body-medium transition-colors duration-state-change">
+            <span data-design-text-token="body-medium">Filter Orders</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex shrink-0 items-center justify-center gap-sm px-lg py-sm rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="body-medium">Add Product</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications" class="inline-flex shrink-0 items-center justify-center w-10 h-10 rounded bg-surface hover:bg-primary-light text-text-secondary hover:text-primary border border-border transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex shrink-0 items-center justify-center gap-sm px-lg py-sm rounded bg-background border border-border text-text-secondary font-body text-body-medium cursor-not-allowed">
+            <span data-design-text-token="body-medium">Disabled</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Badges Specimen (6 Columns) -->
+      <section class="col-span-6 bg-surface border border-border rounded-md p-xl flex flex-col gap-lg">
+        <div>
+          <h2 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Status &amp; Numeric Badges</h2>
+          <p class="font-small text-small text-text-secondary" data-design-text-token="small">Semantic fulfillment pills and sidebar counters</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-primary-light text-on-primary-light font-small text-small tabular-nums">
+            <span data-design-text-token="small">12</span>
+          </span>
+
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-success-light text-on-success-light font-small text-small">
+            <span data-design-text-token="small">Completed</span>
+          </span>
+
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-warning-light text-on-warning-light font-small text-small">
+            <span data-design-text-token="small">Pending</span>
+          </span>
+
+          <span data-component-id="badge-danger" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-danger-light text-on-danger-light font-small text-small">
+            <span data-design-text-token="small">Refunded</span>
+          </span>
+
+          <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-md py-xs rounded-full bg-info-light text-on-info-light font-small text-small">
+            <span data-design-text-token="small">In Transit</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Cards Specimen (12 Columns) -->
+      <section class="col-span-12 grid grid-cols-12 gap-xl">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col gap-md">
+          <header class="flex items-center justify-between gap-sm">
+            <h3 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">KPI Metric Card</h3>
+            <span class="font-small text-small text-on-success-light bg-success-light px-sm py-xs rounded-full tabular-nums" data-design-text-token="small">+14.2%</span>
+          </header>
+          <div>
+            <p class="font-display text-display text-text-primary tabular-nums" data-design-text-token="display">$128,490</p>
+            <p class="font-small text-small text-text-secondary mt-xs" data-design-text-token="small">Elevated surface · 1px border</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-4 bg-surface border border-border rounded-md p-xl flex flex-col justify-between gap-lg">
+          <header>
+            <h3 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Action Card</h3>
+            <p class="font-body text-body text-text-secondary mt-xs" data-design-text-token="body">Card paired with a dedicated footer action.</p>
+          </header>
+          <footer class="pt-md border-t border-border flex items-center justify-end">
+            <button type="button" class="px-lg py-sm rounded bg-primary hover:bg-primary-hover text-on-primary font-body text-body-medium">
+              <span data-design-text-token="body-medium">Review Payouts</span>
+            </button>
+          </footer>
+        </article>
+
+        <a href="#foundations" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="col-span-4 bg-surface border border-border hover:border-primary rounded-md p-xl flex flex-col justify-between gap-sm transition-colors duration-state-change">
+          <header class="flex items-center justify-between">
+            <h3 class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Interactive Card</h3>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">arrow_forward</span>
+          </header>
+          <div>
+            <p class="font-body text-body text-text-secondary" data-design-text-token="body">Whole-surface clickable navigation target with hover border.</p>
+          </div>
+        </a>
+      </section>
+
+      <!-- Form Controls Specimen (12 Columns) -->
+      <section class="col-span-12 bg-surface border border-border rounded-md p-xl grid grid-cols-12 gap-xl items-end">
+        <div class="col-span-4 flex flex-col gap-xs">
+          <label for="spec-search" class="font-small text-small text-text-primary" data-design-text-token="small">Search Input</label>
+          <input id="spec-search" type="search" placeholder="Search orders, SKUs..." class="px-md py-sm rounded bg-background border border-border font-body text-body text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </div>
+        <div class="col-span-4 flex flex-col gap-xs">
+          <label for="spec-select" class="font-small text-small text-text-primary" data-design-text-token="small">Select Dropdown</label>
+          <select id="spec-select" class="px-md py-sm rounded bg-background border border-border font-body text-body text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+            <option>Last 30 Days</option>
+            <option>Last 7 Days</option>
+          </select>
+        </div>
+        <div class="col-span-4 flex items-center gap-md py-sm">
+          <input id="spec-check" type="checkbox" checked class="w-5 h-5 rounded border-border text-primary focus:ring-primary">
+          <label for="spec-check" class="font-body text-body text-text-primary" data-design-text-token="body">Enable low-stock email alerts</label>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>00 — Cover · PIXELFORGE_Ecommerce_Dashboard_Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-light': '#EFF6FF',
+        'on-primary-light': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'success': '#12883E',
+        'success-light': '#F0FDF4',
+        'on-success-light': '#166534',
+        'warning': '#A56A07',
+        'warning-light': '#FFFBEB',
+        'on-warning-light': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-light': '#FEF2F2',
+        'on-danger-light': '#991B1B',
+        'info': '#0B7EB3',
+        'info-light': '#F0F9FF',
+        'on-info-light': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'base': '4px',
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'small': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'h2': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'h3': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'small': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script src="../assets/js/tailwind-config.js"></script>
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between p-2xl max-w-[1440px] mx-auto gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Identity Bar -->
+    <header class="flex items-center justify-between bg-surface border border-border rounded-md px-xl py-lg">
+      <div class="flex items-center gap-md">
+        <div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">deployed_code</span>
+        </div>
+        <div>
+          <p class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">PIXELFORGE_Ecommerce_Dashboard_Pro</p>
+          <p class="font-small text-small text-text-secondary" data-design-text-token="small">Enterprise Commerce Design System &amp; UI Architecture</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-light text-on-success-light font-small text-small">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="small">v1.0 · Foundations Ready</span>
+        </span>
+        <span class="px-md py-xs rounded bg-background border border-border font-mono text-mono-sm text-text-primary tabular-nums" data-design-text-token="mono-sm">1440 × 1024</span>
+      </div>
+    </header>
+
+    <!-- Hero Cover Grid -->
+    <main class="grid grid-cols-12 gap-xl items-stretch">
+      <!-- Left Title & System Specs -->
+      <section class="col-span-7 bg-surface border border-border rounded-lg p-2xl flex flex-col justify-between gap-xl">
+        <div class="flex flex-col gap-lg">
+          <div class="inline-flex items-center gap-sm self-start px-md py-xs rounded-full bg-primary-light text-on-primary-light">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
+            <span class="font-small text-small" data-design-text-token="small">00 — Cover · Design File Overview</span>
+          </div>
+
+          <h1 class="font-display text-display text-text-primary text-balance" data-design-text-token="display">
+            PIXELFORGE E-Commerce Dashboard Pro
+          </h1>
+
+          <p class="font-body text-body text-text-secondary max-w-prose text-pretty" data-design-text-token="body">
+            A unified 15-page design architecture for multi-channel commerce operations, real-time revenue analytics, inventory control, order fulfillment, and financial reporting.
+          </p>
+        </div>
+
+        <!-- Core System Specs Row -->
+        <div class="grid grid-cols-4 gap-md pt-xl border-t border-border">
+          <div class="flex flex-col gap-xs">
+            <span class="font-small text-small text-text-secondary" data-design-text-token="small">Typeface</span>
+            <span class="font-h3 text-h3 text-text-primary" data-design-text-token="h3">Inter</span>
+            <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">32px → 12px</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-small text-small text-text-secondary" data-design-text-token="small">Primary</span>
+            <div class="flex items-center gap-sm">
+              <span class="w-4 h-4 rounded-sm bg-primary inline-block border border-border" aria-hidden="true"></span>
+              <span class="font-h3 text-h3 text-text-primary tabular-nums" data-design-text-token="h3">#2563EB</span>
+            </div>
+            <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">Hover #1D4ED8</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-small text-small text-text-secondary" data-design-text-token="small">Layout Grid</span>
+            <span class="font-h3 text-h3 text-text-primary tabular-nums" data-design-text-token="h3">12 Cols</span>
+            <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">248px Sidebar</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-small text-small text-text-secondary" data-design-text-token="small">Base Unit</span>
+            <span class="font-h3 text-h3 text-text-primary tabular-nums" data-design-text-token="h3">4px</span>
+            <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">32px Padding</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Miniature Dashboard Specimen -->
+      <aside class="col-span-5 bg-surface border border-border rounded-lg p-xl flex flex-col justify-between gap-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-medium text-text-primary" data-design-text-token="body-medium">System Preview</span>
+          <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">Desktop 1440px</span>
+        </div>
+
+        <!-- Mini Shell Preview -->
+        <div class="bg-background border border-border rounded-md p-md grid grid-cols-12 gap-md flex-1">
+          <!-- Mini Sidebar -->
+          <div class="col-span-4 bg-surface border border-border rounded p-sm flex flex-col gap-sm">
+            <div class="h-5 rounded-sm bg-primary-light flex items-center px-sm">
+              <span class="w-2 h-2 rounded-full bg-primary mr-sm"></span>
+              <span class="font-small text-small text-on-primary-light" data-design-text-token="small">Dashboard</span>
+            </div>
+            <div class="h-4 rounded-sm bg-background px-sm flex items-center">
+              <span class="font-small text-small text-text-secondary" data-design-text-token="small">Analytics</span>
+            </div>
+            <div class="h-4 rounded-sm bg-background px-sm flex items-center">
+              <span class="font-small text-small text-text-secondary" data-design-text-token="small">Products</span>
+            </div>
+            <div class="h-4 rounded-sm bg-background px-sm flex items-center">
+              <span class="font-small text-small text-text-secondary" data-design-text-token="small">Orders</span>
+            </div>
+            <div class="h-4 rounded-sm bg-background px-sm flex items-center">
+              <span class="font-small text-small text-text-secondary" data-design-text-token="small">Customers</span>
+            </div>
+          </div>
+
+          <!-- Mini Main Area -->
+          <div class="col-span-8 flex flex-col gap-sm">
+            <div class="grid grid-cols-2 gap-sm">
+              <div class="bg-surface border border-border rounded p-sm">
+                <p class="font-small text-small text-text-secondary" data-design-text-token="small">Revenue</p>
+                <p class="font-h3 text-h3 text-text-primary tabular-nums" data-design-text-token="h3">$128.4k</p>
+              </div>
+              <div class="bg-surface border border-border rounded p-sm">
+                <p class="font-small text-small text-text-secondary" data-design-text-token="small">Orders</p>
+                <p class="font-h3 text-h3 text-text-primary tabular-nums" data-design-text-token="h3">1,842</p>
+              </div>
+            </div>
+
+            <!-- Mini Bar Chart -->
+            <div class="bg-surface border border-border rounded p-md flex-1 flex flex-col justify-between gap-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-small text-small text-text-secondary" data-design-text-token="small">Weekly Volume</span>
+                <span class="font-small text-small text-on-success-light bg-success-light px-sm rounded-full tabular-nums" data-design-text-token="small">+14.2%</span>
+              </div>
+              <div class="flex items-end gap-sm h-20 pt-sm">
+                <div class="flex-1 bg-primary-light rounded-sm h-8"></div>
+                <div class="flex-1 bg-primary-light rounded-sm h-12"></div>
+                <div class="flex-1 bg-primary-light rounded-sm h-10"></div>
+                <div class="flex-1 bg-primary rounded-sm h-16"></div>
+                <div class="flex-1 bg-primary-light rounded-sm h-12"></div>
+                <div class="flex-1 bg-primary rounded-sm h-20"></div>
+                <div class="flex-1 bg-primary-light rounded-sm h-14"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Palette Strip -->
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="w-5 h-5 rounded-sm bg-primary border border-border" title="#2563EB"></span>
+            <span class="w-5 h-5 rounded-sm bg-primary-hover border border-border" title="#1D4ED8"></span>
+            <span class="w-5 h-5 rounded-sm bg-primary-light border border-border" title="#EFF6FF"></span>
+            <span class="w-5 h-5 rounded-sm bg-text-primary border border-border" title="#0F172A"></span>
+            <span class="w-5 h-5 rounded-sm bg-text-secondary border border-border" title="#64748B"></span>
+            <span class="w-5 h-5 rounded-sm bg-success border border-border" title="Success"></span>
+            <span class="w-5 h-5 rounded-sm bg-warning border border-border" title="Warning"></span>
+            <span class="w-5 h-5 rounded-sm bg-danger border border-border" title="Danger"></span>
+            <span class="w-5 h-5 rounded-sm bg-info border border-border" title="Info"></span>
+          </div>
+          <span class="font-small text-small text-text-secondary" data-design-text-token="small">12 Semantic &amp; Brand Tokens</span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 15-Page File Structure Directory -->
+    <section class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-h2 text-h2 text-text-primary" data-design-text-token="h2">File Page Architecture</h2>
+          <p class="font-body text-body text-text-secondary" data-design-text-token="body">Ordered 15-page structure for PIXELFORGE_Ecommerce_Dashboard_Pro</p>
+        </div>
+        <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">15 Pages · 00–14</span>
+      </div>
+
+      <div class="grid grid-cols-5 gap-md">
+        <div class="bg-primary-light border border-primary rounded p-md flex items-center justify-between">
+          <span class="font-body text-body-medium text-on-primary-light" data-design-text-token="body-medium">00 — Cover</span>
+          <span class="material-symbols-outlined text-on-primary-light text-[18px]" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="bg-primary-light border border-primary rounded p-md flex items-center justify-between">
+          <span class="font-body text-body-medium text-on-primary-light" data-design-text-token="body-medium">01 — Foundations</span>
+          <span class="material-symbols-outlined text-on-primary-light text-[18px]" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">02 — Design Tokens</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">03 — Components</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">04 — Navigation &amp; Layout</span>
+        </div>
+
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">05 — Dashboard</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">06 — Analytics</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">07 — Products</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">08 — Orders</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">09 — Customers</span>
+        </div>
+
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">10 — Finance</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">11 — Settings</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">12 — Mobile Screens</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">13 — Prototypes</span>
+        </div>
+        <div class="bg-background border border-border rounded p-md flex items-center justify-between">
+          <span class="font-body text-body text-text-primary" data-design-text-token="body">14 — Documentation</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,281 @@
+/* ==========================================================================
+   PIXELFORGE E-Commerce Dashboard Pro — Modern Semantic Design System
+   ========================================================================== */
+
+:root {
+  --pf-blue: #2563EB;
+  --pf-blue-dark: #1D4ED8;
+  --pf-blue-soft: #EFF6FF;
+
+  --pf-sky: #0284C7;
+  --pf-sky-soft: #E0F2FE;
+
+  --pf-green: #16A34A;
+  --pf-green-soft: #DCFCE7;
+
+  --pf-amber: #D97706;
+  --pf-amber-soft: #FEF3C7;
+
+  --pf-red: #DC2626;
+  --pf-red-dark: #B91C1C;
+  --pf-red-soft: #FEE2E2;
+
+  --pf-bg: #F1F5F9;
+  --pf-surface: #FFFFFF;
+  --pf-surface-2: #F8FAFC;
+  --pf-text: #0F172A;
+  --pf-muted: #475569;
+  --pf-border: #CBD5E1;
+
+  --pf-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  --pf-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 45%, #ECFEFF 100%);
+  color: var(--pf-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* İkonların səliqəli görünüşü */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  font-size: 19px;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Əsas karkas: sol menyu + sağ iş sahəsi */
+body > div {
+  display: flex !important;
+  min-height: 100vh;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+aside {
+  width: 248px !important;
+  min-width: 248px !important;
+  max-width: 248px !important;
+  background: var(--pf-surface) !important;
+  border-right: 1px solid var(--pf-border) !important;
+  padding: 20px 16px !important;
+}
+
+aside a {
+  border-radius: 10px !important;
+  margin-bottom: 2px;
+}
+
+aside a[class*="bg-primary-light"],
+aside a[aria-current="page"] {
+  background: linear-gradient(90deg, #EFF6FF 0%, #E0F2FE 100%) !important;
+  color: var(--pf-blue-dark) !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 var(--pf-blue);
+}
+
+/* Sağ sütun və header */
+body > div > div:last-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pf-border) !important;
+  padding: 16px 24px !important;
+  gap: 16px !important;
+}
+
+main {
+  padding: 24px !important;
+  gap: 20px !important;
+  width: 100% !important;
+}
+
+/* Kartlar və bölmələr */
+main > article,
+main > section {
+  background: var(--pf-surface) !important;
+  border: 1px solid var(--pf-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--pf-shadow) !important;
+}
+
+main > article {
+  padding: 18px 20px !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+main > article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--pf-shadow-lg) !important;
+}
+
+/* 4-lü KPI kartlarının mənalı rəng xətləri */
+main > article:nth-of-type(1) { border-top: 4px solid var(--pf-green) !important; }
+main > article:nth-of-type(2) { border-top: 4px solid var(--pf-amber) !important; }
+main > article:nth-of-type(3) { border-top: 4px solid var(--pf-sky) !important; }
+main > article:nth-of-type(4) { border-top: 4px solid var(--pf-red) !important; }
+
+/* Qrafik sütunları (SVG / Canvas / Bar elementləri üçün rəng bölgüsü) */
+svg rect[fill="#2563EB"],
+svg rect[fill="#1D4ED8"],
+svg rect[fill="blue"],
+.chart-bar-primary,
+[data-series="inflow"] {
+  fill: var(--pf-sky) !important;
+}
+
+svg rect[fill="#FFFFFF"],
+svg rect[fill="#fff"],
+svg rect[fill="white"],
+.chart-bar-secondary,
+[data-series="payout"] {
+  fill: var(--pf-blue) !important;
+  stroke: var(--pf-blue-dark) !important;
+}
+
+/* Status nişanları və mətn rəngləri */
+[data-component-variant="success"],
+.status-settled,
+.status-completed,
+.status-in-stock {
+  background: var(--pf-green-soft) !important;
+  color: var(--pf-green) !important;
+  border: 1px solid #86EFAC !important;
+  padding: 2px 10px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+}
+
+[data-component-variant="warning"],
+.status-pending,
+.status-low-stock {
+  background: var(--pf-amber-soft) !important;
+  color: var(--pf-amber) !important;
+  border: 1px solid #FCD34D !important;
+  padding: 2px 10px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+}
+
+[data-component-variant="status"],
+[data-component-variant="info"],
+.status-in-transit {
+  background: var(--pf-sky-soft) !important;
+  color: var(--pf-sky) !important;
+  border: 1px solid #7DD3FC !important;
+  padding: 2px 10px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+}
+
+[data-component-variant="error"],
+.status-debited,
+.status-refunded,
+.status-out-of-stock {
+  background: var(--pf-red-soft) !important;
+  color: var(--pf-red) !important;
+  border: 1px solid #FCA5A5 !important;
+  padding: 2px 10px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+}
+
+/* Əsas düymələr */
+button[data-component-variant="primary"],
+button[data-component-variant="with-icon"] {
+  background: linear-gradient(135deg, var(--pf-blue) 0%, var(--pf-sky) 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+  cursor: pointer;
+}
+
+button[data-component-variant="primary"]:hover,
+button[data-component-variant="with-icon"]:hover {
+  filter: brightness(1.06);
+}
+
+/* Danger Zone və "Pause Storefront Checkout" düyməsi mütləq QIRMIZI olsun */
+.pf-danger-zone,
+[data-danger-zone="true"] {
+  background: #FEF2F2 !important;
+  border: 1.5px solid #FCA5A5 !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+}
+
+.pf-danger-btn,
+button[data-danger="true"] {
+  background: linear-gradient(135deg, var(--pf-red) 0%, var(--pf-red-dark) 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 9px !important;
+  padding: 8px 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.pf-danger-btn:hover,
+button[data-danger="true"]:hover {
+  background: #991B1B !important;
+}
+
+/* Cədvəl səliqəsi */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--pf-surface-2) !important;
+  color: var(--pf-muted) !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 16px !important;
+}
+
+td {
+  padding: 12px 16px !important;
+  border-top: 1px solid #E2E8F0;
+}
+
+tbody tr:hover {
+  background: #F0F9FF !important;
+}

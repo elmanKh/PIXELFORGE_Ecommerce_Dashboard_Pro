@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In · PIXELFORGE Commerce Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 50%, #EEF2FF 100%);
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-wrapper {
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+    }
+    .auth-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #2563EB;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #64748B;
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: #2563EB;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .alert-box {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+    .alert-box.show {
+      display: block;
+    }
+    .alert-box.success {
+      border-color: #BBF7D0;
+      background: #F0FDF4;
+      color: #166534;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1E293B;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .form-group input:focus {
+      background: #FFFFFF;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 9px;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.15s ease;
+    }
+    .submit-btn:hover {
+      background: #1D4ED8;
+    }
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .demo-hint {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      font-size: 12px;
+      color: #1E40AF;
+      line-height: 1.5;
+    }
+    .footer-note {
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
+      font-size: 12px;
+      color: #64748B;
+      text-align: center;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand-icon">PF</div>
+        <div>
+          <h1 class="brand-title">PIXELFORGE</h1>
+          <p class="brand-sub">Commerce Pro · Account Portal</p>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button type="button" id="tab-login" class="tab-btn active">Sign In</button>
+        <button type="button" id="tab-register" class="tab-btn">Register</button>
+      </div>
+
+      <div id="auth-alert" role="alert" class="alert-box"></div>
+
+      <!-- SIGN IN FORM -->
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Email or Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="admin@pixelforge.az" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" id="login-submit" class="submit-btn">Sign In to Dashboard</button>
+
+        <div class="demo-hint">
+          <strong>Hazır Admin Girişi:</strong> <code>admin@pixelforge.az</code> / <code>PixelForge#2026</code><br />
+          Və ya yuxarıdan <strong>Register</strong> seçib öz e-poçtunuzla yeni hesab yaradın.
+        </div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="hidden" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" name="name" type="text" autocomplete="name" placeholder="Fidan Huseynova" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-username">Email or Username</label>
+          <input id="reg-username" name="username" type="email" autocomplete="email" placeholder="applen2009@gmail.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password (min 4 chars)</label>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" id="register-submit" class="submit-btn">Create Account &amp; Enter</button>
+      </form>
+
+      <p class="footer-note">Authorized store operations access · Server-side session protected</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const alertBox = document.getElementById("auth-alert");
+
+      function showMessage(msg, isSuccess) {
+        alertBox.textContent = msg;
+        alertBox.className = "alert-box show" + (isSuccess ? " success" : "");
+      }
+
+      function clearMessage() {
+        alertBox.className = "alert-box";
+        alertBox.textContent = "";
+      }
+
+      tabLogin.addEventListener("click", () => {
+        clearMessage();
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+      });
+
+      tabRegister.addEventListener("click", () => {
+        clearMessage();
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        registerForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      });
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearMessage();
+        const username = document.getElementById("login-username").value.trim();
+        const password = document.getElementById("login-password").value;
+        const btn = document.getElementById("login-submit");
+
+        if (!username || !password) {
+          showMessage("Zəhmət olmasa email/istifadəçi adı və şifrəni daxil edin.", false);
+          return;
+        }
+
+        btn.disabled = true;
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            showMessage(data.error || "Giriş məlumatları yanlışdır.", false);
+            return;
+          }
+          window.location.replace("/index.html");
+        } catch (_err) {
+          showMessage("Serverlə əlaqə qurulmadı.", false);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearMessage();
+        const name = document.getElementById("reg-name").value.trim();
+        const username = document.getElementById("reg-username").value.trim();
+        const password = document.getElementById("reg-password").value;
+        const btn = document.getElementById("register-submit");
+
+        if (!username || !password) {
+          showMessage("Email/istifadəçi adı və şifrə daxil edin.", false);
+          return;
+        }
+
+        btn.disabled = true;
+        try {
+          const res = await fetch("/api/register", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, username, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            showMessage(data.error || "Qeydiyyat zamanı xəta baş verdi.", false);
+            return;
+          }
+          showMessage("Qeydiyyat uğurludur! Dashboard açılır...", true);
+          window.location.replace("/index.html");
+        } catch (_err) {
+          showMessage("Serverlə əlaqə qurulmadı.", false);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
