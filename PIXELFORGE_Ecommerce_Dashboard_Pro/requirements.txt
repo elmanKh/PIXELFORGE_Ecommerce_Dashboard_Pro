@@ -1,3 +1,5 @@
-﻿flask
+﻿@"
+flask
 werkzeug
 gunicorn
+"@ | Set-Content -Path "PIXELFORGE_Ecommerce_Dashboard_Pro\requirements.txt" -Encoding UTF8
