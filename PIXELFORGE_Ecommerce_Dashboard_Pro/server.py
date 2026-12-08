@@ -353,9 +353,10 @@ def api_export():
             writer.writerow([o["id"], o["customer"], o["channel"], o["total"], o["payment"], o["status"], o["date"]])
         filename = "pixelforge_orders_report.csv"
 
+    csv_with_bom = "\ufeff" + output.getvalue()
     return Response(
-        output.getvalue(),
-        mimetype="text/csv",
+        csv_with_bom,
+        mimetype="text/csv; charset=utf-8",
         headers={"Content-Disposition": f"attachment; filename={filename}"},
     )
 
@@ -363,5 +364,6 @@ def api_export():
 if __name__ == "__main__":
     load_state()
     debug_mode = os.environ.get("PIXELFORGE_DEBUG", "false").lower() == "true"
-    print(f"PIXELFORGE Backend started: http://127.0.0.1:5000 (debug={debug_mode})")
-    app.run(host="127.0.0.1", port=5000, debug=debug_mode)
+    port = int(os.environ.get("PORT", 5000))
+    print(f"PIXELFORGE Backend started: http://0.0.0.0:{port} (debug={debug_mode})")
+    app.run(host="0.0.0.0", port=port, debug=debug_mode)
